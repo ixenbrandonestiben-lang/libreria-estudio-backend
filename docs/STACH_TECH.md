@@ -26,3 +26,11 @@ Este documento detalla todas las tecnologías, dependencias de producción, herr
 - **Express `^4.19.2`:** Provee enrutamiento modular por dominio en `src/routes/` y middleware de errores centralizado.
 - **`compression` (`^1.7.4`):** Comprime respuestas JSON en tránsito reduciendo ancho de banda hacia el frontend.
 - **`dotenv` (`^16.4.5`):** Carga `.env` en `src/config/env.js`, donde además se valida estrictamente cada variable crítica antes de levantar el servidor.
+
+---
+
+## 3. Capa de persistencia (MySQL 8.0 + `mysql2`)
+
+- **Motor InnoDB con `utf8mb4_unicode_ci`:** Garantiza soporte completo Unicode (tildes, eñes, símbolos) y soporte completo de transacciones ACID y bloqueos por fila (`SELECT ... FOR UPDATE`).
+- **Driver `mysql2` (`^3.11.0`):** Utilizado a través de `src/config/database.js` con pool configurable (`DB_POOL_LIMIT`, por defecto `10`) y verificación de conectividad en `/health` (`pingDatabase`) y cierre ordenado (`closeDatabase`).
+- **Migraciones y seeds nativos:** Gestionados con scripts SQL puros en `database/migrations/` y `database/seeds/` ejecutados por `src/db/sqlRunner.js`, evitando la sobrecarga de un ORM pesado y dando control exacto sobre bloqueos y consultas críticas.
