@@ -88,3 +88,26 @@ Separar el stock en `stock_available` y `stock_reserved`, actualizar mediante `U
 ### Consecuencias
 - Cero sobreventa bajo concurrencia en instancia única o pool compartido.
 - Si se despliegan múltiples réplicas del backend, el uso de `FOR UPDATE` protege consistencia, aunque convendrá evaluar `SKIP LOCKED` o un scheduler dedicado.
+
+---
+
+## ADR-004: Autenticación JWT, RBAC y protección anti-IDOR
+
+### Estado
+Aceptado
+
+### Fecha
+2026-11-25
+
+### Contexto
+La API sirve tanto a compradores invitados (carrito y cotizador) como a usuarios registrados y administradores con acceso a analítica, catálogo, órdenes y tickets.
+
+### Decisión
+Implementar autenticación stateless con **JWT** (`jsonwebtoken`), contraseñas con **bcrypt** (`BCRYPT_ROUNDS=12`), autorización RBAC mediante `requireRole('admin')` en `/api/v1/admin`, validación de propiedad de recursos (anti-IDOR en órdenes y direcciones) y bloqueo de auto-degradación administrativa (`400 SELF_ROLE_CHANGE_FORBIDDEN`).
+
+### Alternativas consideradas
+- **Sesiones en memoria del servidor:** No sobreviven reinicios de contenedor y complican despliegues en Railway/Docker. Descartado.
+
+### Consecuencias
+- Escalabilidad sencilla y compatibilidad directa con el frontend SPA en GitHub Pages.
+- Requiere proteger `JWT_SECRET` (mínimo 32 caracteres en producción, verificado por `src/config/env.js`).
