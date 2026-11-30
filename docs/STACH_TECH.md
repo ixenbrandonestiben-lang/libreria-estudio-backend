@@ -1,0 +1,19 @@
+# Stack Tecnológico (`docs/STACH_TECH.md`)
+
+Este documento detalla todas las tecnologías, dependencias de producción, herramientas de desarrollo e infraestructura que sustentan **libreria-estudio-backend** (verificado contra `package.json`, `Dockerfile` y `docker-compose.yml`).
+
+---
+
+## 1. Resumen ejecutivo del stack
+
+| Capa | Tecnología | Versión | Propósito |
+| :--- | :--- | :--- | :--- |
+| **Runtime** | Node.js | `>=20.0.0` (`node:20-alpine`) | Servidor HTTP, jobs periódicos y pruebas con `node:test`. |
+| **Framework web** | Express | `^4.19.2` | API REST `/api/v1`, enrutamiento y pipeline de middlewares. |
+| **Base de datos** | MySQL | `8.0` (InnoDB, `utf8mb4`) | Persistencia relacional ACID y restricciones `CHECK`. |
+| **Driver SQL** | `mysql2` | `^3.11.0` | Pool de conexiones con promesas y consultas preparadas. |
+| **Seguridad HTTP** | `helmet`, `cors`, `hpp`, `express-rate-limit` | `7.1`, `2.8`, `0.2`, `7.4` | Cabeceras seguras, whitelist CORS, anti-HPP y throttling. |
+| **Auth y Cripto** | `jsonwebtoken`, `bcryptjs` | `^9.0.2`, `^2.4.3` | Emisión/verificación JWT y hashing de contraseñas. |
+| **Validación y Mail** | `express-validator`, `nodemailer` | `^7.2.0`, `^6.9.15` | Validación de entrada y correo transaccional SMTP. |
+| **Configuración** | `dotenv`, `compression` | `^16.4.5`, `^1.7.4` | Variables de entorno y compresión HTTP Gzip. |
+| **Calidad** | `eslint`, `prettier`, `nodemon` | `^8.57`, `^3.3.3`, `^3.1.4` | Linting, formato automático y recarga en desarrollo. |
