@@ -29,3 +29,13 @@ Implementado en `src/services/schoolListService.js` y validado en `src/validator
    - `out_of_stock`: Producto identificado sin inventario disponible.
    - `not_found`: Ítem sin correspondencia en el catálogo.
 5. **Cálculo de subtotal estimado:** Calculado siempre con precios reales vigentes en MySQL.
+
+---
+
+## 3. Lineamientos para contenido y código asistido por IA
+
+Cuando se utilicen agentes o modelos de IA para evolucionar este backend o redactar documentación:
+
+1. **Veracidad sobre el código real:** Toda afirmación sobre endpoints, tablas, variables de entorno o pruebas debe verificarse contra el código fuente (`src/`, `database/`, `tests/unit.test.js`).
+2. **Protección de PII y secretos:** Nunca enviar a servicios externos de IA volcados reales de `.env`, `users`, `orders`, `support_tickets` ni tokens JWT.
+3. **Regla de no-confianza en precios del cliente/IA:** Incluso si en el futuro un LLM extrae ítems de una lista escolar en imagen o PDF, el precio, stock y validación final deben resolverse siempre en `src/services/` contra MySQL.
