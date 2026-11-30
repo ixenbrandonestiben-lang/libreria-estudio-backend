@@ -102,3 +102,16 @@ El esquema relacional usa **InnoDB** con `utf8mb4` / `utf8mb4_unicode_ci` y cons
 | `006_create_indexes_and_constraints.sql` | Integridad y rendimiento | Índices compuestos y `CHECK` constraints |
 
 El runner `src/db/migrate.js` aplica cada migración de forma idempotente y `src/db/seed.js` carga categorías, marcas, productos de estudio y FAQs (además de soportar promoción automática de administrador vía `BOOTSTRAP_ADMIN_EMAIL`). El diagrama ER completo vive en [database-architecture.md](./database-architecture.md).
+
+---
+
+## 6. Topología de despliegue (Docker Compose y Railway)
+
+### Contenedores locales / Dokploy (`docker-compose.yml`)
+- **`mysql-db` (`mysql:8.0`)**: Volumen persistente `mysql_data`, inicialización en `database/docker-init.sh`, `healthcheck` con `mysqladmin ping` y aislamiento total en la red interna `backend-internal-net` (`internal: true`, sin puerto 3306 expuesto al host).
+- **`backend-api` (`node:20-alpine`)**: Ejecuta bajo usuario no-root `appuser`, espera `mysql-db` con `condition: service_healthy`, corre `npm run migrate && npm run seed && exec node src/server.js` y se conecta a `backend-internal-net` + `backend-public-net`.
+
+### Producción en Railway
+- **URL pública:** `https://libreria-estudio-backend-production.up.railway.app`
+- **Healthcheck:** `/health`
+- **Frontend asociado:** `https://ixenbrandonestiben-lang.github.io/libreria-estudio-frontend/`
