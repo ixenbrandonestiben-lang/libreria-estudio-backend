@@ -273,3 +273,12 @@ Toda la documentación técnica y operativa del repositorio está centralizada e
 | [docs/api-endpoints.md](./docs/api-endpoints.md) | Contrato REST `/api/v1` con ejemplos de petición y respuesta JSON. |
 | [docs/database-architecture.md](./docs/database-architecture.md) | Diagrama ER (`erDiagram`), transacciones ACID e índices MySQL 8. |
 | [docs/security-and-anti-block-checklist.md](./docs/security-and-anti-block-checklist.md) | Checklist detallado de seguridad y anti-bloqueo en producción. |
+
+---
+
+## Gobernanza técnica y contribución
+
+1. Respetar estrictamente la separación en **5 capas** (`routes` → `middlewares` → `controllers` → `services` → `models`).
+2. Ejecutar `npm run verificar` y `npm test` antes de abrir un pull request o publicar cambios.
+3. Mantener sincronizados los documentos afectados dentro de `docs/` (`ARCHITECTURE.md`, `DECIOSIONS.md`, `SECURITY.md`, `TASK.md` y `api-endpoints.md`).
+4. Seguir la convención de commits `feat(<pantalla>): <explicacion>` y `fix(<pantalla>): <explicacion>`.
