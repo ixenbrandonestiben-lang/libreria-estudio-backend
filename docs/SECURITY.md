@@ -37,3 +37,11 @@ Este documento establece las políticas, controles implementados y lineamientos 
 - **Anti-IDOR:** Los endpoints de direcciones (`/api/v1/users/addresses/:addressId`) y detalle de órdenes (`/api/v1/orders/:orderNumber`) verifican propiedad del recurso contra el usuario autenticado.
 - **Prevención de SQL Injection:** Todas las consultas en `src/models/` usan sentencias preparadas (`?`) y `src/utils/sanitizer.js` escapa comodines `LIKE` (`%`, `_`, `\`).
 - **Validación de entrada y precios:** `express-validator` valida tipos/longitudes antes de llegar a los controladores y `orderService.js` recalcula siempre precios y subtotales desde MySQL (nunca confía en montos enviados por el cliente).
+
+---
+
+## 4. Seguridad de contenedores e infraestructura
+
+- **Usuario no-root:** `Dockerfile` utiliza `node:20-alpine`, instala solo dependencias de producción (`npm ci --omit=dev`) y ejecuta Node.js bajo el usuario sin privilegios `appuser`.
+- **Aislamiento de red (`docker-compose.yml`):** `mysql-db` vive exclusivamente en la red `backend-internal-net` (`internal: true`) sin exponer el puerto `3306` al exterior.
+- **Resiliencia y anti-bloqueo:** Timeouts HTTP (`30 s` / `35 s`), pool MySQL acotado (`DB_POOL_LIMIT=10`), `HEALTHCHECK` en `/health` y cierre elegante ante `SIGTERM`/`SIGINT`.
