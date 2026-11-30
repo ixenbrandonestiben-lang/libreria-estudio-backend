@@ -27,3 +27,13 @@ Este documento establece las políticas, controles implementados y lineamientos 
 | `authLimiter` | Endpoints de autenticación | `15` intentos / `15 min` |
 | `searchQuoteLimiter` | Búsqueda y cotizador escolar | `60` consultas / `15 min` |
 | `supportLimiter` | Creación de tickets de soporte | `10` solicitudes / `15 min` |
+
+---
+
+## 3. Autenticación, RBAC, anti-IDOR y protección SQL
+
+- **Contraseñas:** Hasheadas con `bcryptjs` usando `BCRYPT_ROUNDS` acotado automáticamente entre `10` y `14` (por defecto `12`). Nunca se devuelve `password_hash` en respuestas JSON (incluyendo `/api/v1/admin/users`).
+- **RBAC:** Todos los endpoints bajo `/api/v1/admin` y `PATCH /api/v1/orders/:orderNumber/status` exigen `authMiddleware` + `requireRole('admin')`. Además, `PATCH /api/v1/admin/users/:userId` bloquea la auto-degradación o auto-desactivación (`400 SELF_ROLE_CHANGE_FORBIDDEN`).
+- **Anti-IDOR:** Los endpoints de direcciones (`/api/v1/users/addresses/:addressId`) y detalle de órdenes (`/api/v1/orders/:orderNumber`) verifican propiedad del recurso contra el usuario autenticado.
+- **Prevención de SQL Injection:** Todas las consultas en `src/models/` usan sentencias preparadas (`?`) y `src/utils/sanitizer.js` escapa comodines `LIKE` (`%`, `_`, `\`).
+- **Validación de entrada y precios:** `express-validator` valida tipos/longitudes antes de llegar a los controladores y `orderService.js` recalcula siempre precios y subtotales desde MySQL (nunca confía en montos enviados por el cliente).
