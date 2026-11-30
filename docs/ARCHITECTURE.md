@@ -55,3 +55,33 @@ El punto de entrada de Express (`src/app.js`) aplica una cadena determinista de 
 6. Cierre de cadena con `notFoundHandler` (404) y `errorHandler` centralizado (`src/middlewares/errorMiddleware.js`), que utiliza `AppError` y oculta trazas internas en `NODE_ENV=production`.
 
 En `src/server.js` se configuran timeouts HTTP (`requestTimeout = 30000 ms`, `headersTimeout = 35000 ms`) y *graceful shutdown* ante `SIGTERM`, `SIGINT` y `uncaughtException` (detiene el job periódico, cierra conexiones HTTP inactivas y drena el pool MySQL con timeout forzado de 10 s).
+
+---
+
+## 4. Motor de reservas atómicas y job periódico
+
+Para prevenir sobreventa bajo concurrencia durante el checkout, el inventario se divide en `stock_available` y `stock_reserved`:
+
+```mermaid
+sequenceDiagram
+    participant C as Cliente
+    participant API as cartService / inventoryService
+    participant DB as MySQL 8 (InnoDB)
+    participant Job as releaseExpiredReservationsJob
+
+    C->>API: POST /api/v1/cart/reserve
+    API->>DB: BEGIN TRANSACTION
+    API->>DB: UPDATE products SET stock_available -= q, stock_reserved += q WHERE id=? AND is_active=1 AND stock_available >= q
+    API->>DB: INSERT INTO stock_reservations (status='active', expires_at=NOW()+TTL)
+    API->>DB: COMMIT
+    API-->>C: 200 OK (reserva activa por RESERVATION_TTL_MINUTES)
+
+    loop Cada RESERVATION_CLEANUP_INTERVAL_MS (60s)
+        Job->>DB: SELECT ... FROM stock_reservations WHERE status='active' AND expires_at < NOW() LIMIT 100 FOR UPDATE
+        Job->>DB: UPDATE status='expired' y restaura stock_available
+    end
+```
+
+- **TTL por defecto:** `20 minutos` (`RESERVATION_TTL_MINUTES`).
+- **Intervalo de limpieza:** `60 segundos` (`RESERVATION_CLEANUP_INTERVAL_MS`).
+- **Checkout (`POST /api/v1/orders`):** Recalcula precios y totales desde la base de datos dentro de una transacción ACID y convierte reservas activas en ítems de orden con snapshot inmutable.
