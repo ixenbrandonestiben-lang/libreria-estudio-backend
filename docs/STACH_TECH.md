@@ -49,3 +49,11 @@ Este documento detalla todas las tecnologías, dependencias de producción, herr
 | `bcryptjs` (`^2.4.3`) | Hashing de contraseñas con factor de costo `BCRYPT_ROUNDS` (rango `10–14`, por defecto `12`). |
 | `express-validator` (`^7.2.0`) | Reglas declarativas en `src/validators/*.js` verificadas por `validateMiddleware.js`. |
 | `nodemailer` (`^6.9.15`) | Envío SMTP configurable (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`) en `src/services/mailService.js`. |
+
+---
+
+## 5. Contenedores, calidad de código y pruebas
+
+- **Docker & Docker Compose:** Imagen ligera `node:20-alpine` con usuario no-root `appuser`, `HEALTHCHECK` contra `/health`, red interna aislada `backend-internal-net` y despliegue compatible con Dokploy y Railway.
+- **ESLint (`^8.57.0`) y Prettier (`^3.3.3`):** Configurados en `.eslintrc.json` y `.prettierrc.json`; el comando `npm run verificar` combina comprobación de sintaxis (`node --check`) con `npm run lint`.
+- **Pruebas nativas (`node:test`):** `npm test` ejecuta `tests/unit.test.js` (31 pruebas unitarias en 11 suites) sin requerir librerías externas de testing ni una instancia activa de MySQL.
