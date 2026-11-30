@@ -34,3 +34,18 @@ Este documento detalla todas las tecnologías, dependencias de producción, herr
 - **Motor InnoDB con `utf8mb4_unicode_ci`:** Garantiza soporte completo Unicode (tildes, eñes, símbolos) y soporte completo de transacciones ACID y bloqueos por fila (`SELECT ... FOR UPDATE`).
 - **Driver `mysql2` (`^3.11.0`):** Utilizado a través de `src/config/database.js` con pool configurable (`DB_POOL_LIMIT`, por defecto `10`) y verificación de conectividad en `/health` (`pingDatabase`) y cierre ordenado (`closeDatabase`).
 - **Migraciones y seeds nativos:** Gestionados con scripts SQL puros en `database/migrations/` y `database/seeds/` ejecutados por `src/db/sqlRunner.js`, evitando la sobrecarga de un ORM pesado y dando control exacto sobre bloqueos y consultas críticas.
+
+---
+
+## 4. Librerías de seguridad, validación y correo
+
+| Paquete | Rol concreto en el código |
+| :--- | :--- |
+| `helmet` (`^7.1.0`) | Cabeceras HTTP de endurecimiento configuradas en `src/config/security.js`. |
+| `cors` (`^2.8.5`) | Control estricto de orígenes permitidos desde `CORS_ORIGIN`. |
+| `hpp` (`^0.2.3`) | Protección contra *HTTP Parameter Pollution* en query strings. |
+| `express-rate-limit` (`^7.4.0`) | 4 limitadores diferenciados (`generalLimiter`, `authLimiter`, `searchQuoteLimiter`, `supportLimiter`). |
+| `jsonwebtoken` (`^9.0.2`) | Autenticación stateless JWT firmada con `JWT_SECRET` (`JWT_EXPIRES_IN=1d`). |
+| `bcryptjs` (`^2.4.3`) | Hashing de contraseñas con factor de costo `BCRYPT_ROUNDS` (rango `10–14`, por defecto `12`). |
+| `express-validator` (`^7.2.0`) | Reglas declarativas en `src/validators/*.js` verificadas por `validateMiddleware.js`. |
+| `nodemailer` (`^6.9.15`) | Envío SMTP configurable (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`) en `src/services/mailService.js`. |
