@@ -42,3 +42,14 @@ npm test            # 31 pruebas unitarias (node:test)
 npm run migrate     # Migraciones MySQL idempotentes
 npm run seed        # Seeds + promoción opcional BOOTSTRAP_ADMIN_EMAIL
 ```
+
+---
+
+## 4. Criterios obligatorios de verificación antes de entregar
+
+Antes de dar por finalizada cualquier tarea en este repositorio, el agente debe comprobar:
+
+1. `npm run verificar` y `npm test` pasan sin errores (cuando se modifique código en `src/` o `tests/`).
+2. Ningún secreto ni archivo `.env` fue modificado, expuesto ni incluido en `git status` para commit.
+3. No se incluyeron cambios locales no relacionados del usuario (por ejemplo, ajustes locales de puertos en `docker-compose.yml`).
+4. Todos los documentos `.md` afectados en `docs/` y `README.md` reflejan fielmente el estado real del código.
