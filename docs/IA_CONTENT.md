@@ -39,3 +39,13 @@ Cuando se utilicen agentes o modelos de IA para evolucionar este backend o redac
 1. **Veracidad sobre el código real:** Toda afirmación sobre endpoints, tablas, variables de entorno o pruebas debe verificarse contra el código fuente (`src/`, `database/`, `tests/unit.test.js`).
 2. **Protección de PII y secretos:** Nunca enviar a servicios externos de IA volcados reales de `.env`, `users`, `orders`, `support_tickets` ni tokens JWT.
 3. **Regla de no-confianza en precios del cliente/IA:** Incluso si en el futuro un LLM extrae ítems de una lista escolar en imagen o PDF, el precio, stock y validación final deben resolverse siempre en `src/services/` contra MySQL.
+
+---
+
+## 4. Hoja de ruta de IA (Fase 2 — Opcional)
+
+Posibles extensiones futuras sobre la arquitectura actual sin romper el contrato `/api/v1`:
+
+- **OCR / Visión para listas escolares:** Extraer líneas de texto desde fotos o PDFs de listas escolares y alimentar directamente el pipeline existente de `schoolListService.js`.
+- **Búsqueda semántica híbrida (Embeddings):** Complementar la búsqueda `GET /api/v1/products?q=...` con similitud semántica para sinónimos regionales de útiles escolares.
+- **Asistente de soporte grounded en `faq_items`:** Responder preguntas frecuentes usando estrictamente la tabla `faq_items` como contexto verificado.
