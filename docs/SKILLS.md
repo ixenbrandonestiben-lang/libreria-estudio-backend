@@ -28,3 +28,13 @@ Este documento resume las competencias técnicas necesarias para desarrollar, op
 | Depuración de errores o concurrencia | `debugging-and-error-recovery` | Diagnóstico sistemático de causa raíz en transacciones y jobs. |
 | Actualización de docs y ADRs | `documentation-and-adrs` | Evitar deriva entre código y documentación. |
 | Commits y publicación | `commit-push-convention` | Aplicar estrictamente `feat(<pantalla>): ...` y `fix(<pantalla>): ...`. |
+
+---
+
+## 3. Ruta de onboarding para nuevos integrantes
+
+1. Leer [README.md](../README.md) y levantar el stack local con Docker Compose o MySQL 8 + `npm run dev`.
+2. Revisar [ARCHITECTURE.md](./ARCHITECTURE.md) y [database-architecture.md](./database-architecture.md) para dominar las 5 capas y las 15 tablas.
+3. Revisar [STACH_TECH.md](./STACH_TECH.md) y [DECIOSIONS.md](./DECIOSIONS.md) para entender las decisiones ya tomadas.
+4. Estudiar [SECURITY.md](./SECURITY.md) y [AGENTS.md](./AGENTS.md) antes de escribir código.
+5. Ejecutar `npm run verificar` y `npm test`, y seleccionar una tarea abierta en [TASK.md](./TASK.md).
