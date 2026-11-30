@@ -30,3 +30,18 @@ Este documento centraliza los hitos completados de **libreria-estudio-backend**,
 - [ ] **Especificación OpenAPI 3.1 / Swagger:** Generar especificación interactiva a partir de `docs/api-endpoints.md`.
 - [ ] **Métricas y observabilidad:** Añadir IDs de correlación por petición (`X-Request-Id`) y métricas de latencia por endpoint.
 - [ ] **Soporte multi-réplica para el job de reservas:** Evaluar `SELECT ... FOR UPDATE SKIP LOCKED` para evitar contención entre instancias concurrentes.
+
+---
+
+## 3. Hoja de ruta evolutiva (Fase 2)
+
+- [ ] **Integración con pasarela de pagos real:** Conectar `paymentService.js` con proveedor de pagos y webhooks firmados e idempotentes.
+- [ ] **Cotizador asistido con OCR/IA:** Permitir carga de fotos o PDFs de listas escolares conectadas al motor de `schoolListService.js` (ver [IA_CONTENT.md](./IA_CONTENT.md)).
+- [ ] **Caché de catálogo y analítica:** Evaluar Redis para consultas frecuentes de categorías, marcas y reportes ejecutivos bajo alta demanda escolar.
+
+---
+
+## 4. Convenciones de seguimiento
+
+- Toda tarea cerrada debe incluir verificación real (`npm run verificar` y `npm test` si toca código) y actualización de los documentos afectados dentro de `docs/`.
+- Cada cambio de arquitectura significativo debe acompañarse de un nuevo ADR en [DECIOSIONS.md](./DECIOSIONS.md).
