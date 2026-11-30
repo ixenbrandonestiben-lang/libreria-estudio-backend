@@ -85,3 +85,20 @@ sequenceDiagram
 - **TTL por defecto:** `20 minutos` (`RESERVATION_TTL_MINUTES`).
 - **Intervalo de limpieza:** `60 segundos` (`RESERVATION_CLEANUP_INTERVAL_MS`).
 - **Checkout (`POST /api/v1/orders`):** Recalcula precios y totales desde la base de datos dentro de una transacción ACID y convierte reservas activas en ítems de orden con snapshot inmutable.
+
+---
+
+## 5. Modelo de datos MySQL 8 y migraciones
+
+El esquema relacional usa **InnoDB** con `utf8mb4` / `utf8mb4_unicode_ci` y consta de **15 tablas de negocio** + `schema_migrations`:
+
+| Migración | Dominio | Tablas |
+| :--- | :--- | :--- |
+| `001_create_users_and_addresses.sql` | Identidad y entregas | `users`, `password_reset_tokens`, `user_addresses` |
+| `002_create_catalog_and_attributes.sql` | Catálogo escolar | `categories`, `brands`, `products`, `product_attributes` |
+| `003_create_cart_and_reservations.sql` | Carrito e inventario | `carts`, `cart_items`, `stock_reservations` |
+| `004_create_orders_and_items.sql` | Pedidos | `orders`, `order_items` |
+| `005_create_support_and_legal.sql` | Soporte y cumplimiento | `faq_items`, `support_tickets`, `cookie_consents` |
+| `006_create_indexes_and_constraints.sql` | Integridad y rendimiento | Índices compuestos y `CHECK` constraints |
+
+El runner `src/db/migrate.js` aplica cada migración de forma idempotente y `src/db/seed.js` carga categorías, marcas, productos de estudio y FAQs (además de soportar promoción automática de administrador vía `BOOTSTRAP_ADMIN_EMAIL`). El diagrama ER completo vive en [database-architecture.md](./database-architecture.md).
