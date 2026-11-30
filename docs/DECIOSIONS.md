@@ -16,3 +16,27 @@ Este archivo documenta los **Architecture Decision Records (ADRs)** de **libreri
 | [ADR-003](#adr-003-reservas-atómicas-de-inventario-y-job-periódico-de-liberación) | Reservas atómicas de inventario y job periódico de liberación | Aceptado | 2026-11-25 |
 | [ADR-004](#adr-004-autenticación-jwt-rbac-y-protección-anti-idor) | Autenticación JWT, RBAC y protección anti-IDOR | Aceptado | 2026-11-25 |
 | [ADR-005](#adr-005-centralización-documental-en-la-carpeta-docs) | Centralización documental en la carpeta `docs/` | Aceptado | 2026-11-30 |
+
+---
+
+## ADR-001: Arquitectura modular de 5 capas en Express
+
+### Estado
+Aceptado
+
+### Fecha
+2026-11-25
+
+### Contexto
+El backend atiende múltiples dominios (catálogo, cotizador escolar, carrito, reservas, órdenes, soporte, legal y administración) que comparten validaciones, autenticación y transacciones SQL. Mezclar rutas con consultas de base de datos dificultaría las pruebas unitarias y el mantenimiento.
+
+### Decisión
+Adoptar una arquitectura estricta de **5 capas**: `routes` → `middlewares/validators` → `controllers` → `services` → `models`.
+
+### Alternativas consideradas
+- **Controladores monolíticos con SQL directo:** Más rápido inicialmente, pero genera código duplicado y alto acoplamiento. Descartado.
+- **Arquitectura hexagonal/DDD completa con múltiples abstracciones:** Sobredimensionada para el tamaño actual del equipo. Descartado.
+
+### Consecuencias
+- Facilita probar la lógica de negocio en `tests/unit.test.js` de forma aislada.
+- Todo nuevo endpoint debe respetar las 5 capas y su validador correspondiente.
