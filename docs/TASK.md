@@ -16,3 +16,17 @@ Este documento centraliza los hitos completados de **libreria-estudio-backend**,
 - [x] Contenerización Docker (`node:20-alpine`, usuario `appuser`, red interna aislada) y despliegue en Railway.
 - [x] Suite de 31 pruebas unitarias en `tests/unit.test.js` (`node:test`) y contratos en `docs/`.
 - [x] Centralización de toda la estructura documental estándar dentro de la carpeta `docs/`.
+
+---
+
+## 2. Backlog prioritario (corto plazo)
+
+### Prioridad Alta
+- [ ] **Pruebas de integración contra MySQL 8:** Cubrir transacciones ACID de `cart/reserve`, `orders` y liberación de reservas vencidas en CI.
+- [ ] **Pipeline CI/CD (GitHub Actions):** Ejecutar automáticamente `npm run verificar`, `npm test` y `npm audit --omit=dev` en cada push y pull request.
+- [ ] **Sincronizar `.env.example` con variables SMTP y reservas:** Documentar `FRONTEND_URL`, `SMTP_*`, `MAIL_FROM`, `RESERVATION_TTL_MINUTES`, `RESERVATION_CLEANUP_INTERVAL_MS` y `BOOTSTRAP_ADMIN_EMAIL`.
+
+### Prioridad Media
+- [ ] **Especificación OpenAPI 3.1 / Swagger:** Generar especificación interactiva a partir de `docs/api-endpoints.md`.
+- [ ] **Métricas y observabilidad:** Añadir IDs de correlación por petición (`X-Request-Id`) y métricas de latencia por endpoint.
+- [ ] **Soporte multi-réplica para el job de reservas:** Evaluar `SELECT ... FOR UPDATE SKIP LOCKED` para evitar contención entre instancias concurrentes.
