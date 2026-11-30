@@ -17,3 +17,12 @@ Este documento detalla todas las tecnologías, dependencias de producción, herr
 | **Validación y Mail** | `express-validator`, `nodemailer` | `^7.2.0`, `^6.9.15` | Validación de entrada y correo transaccional SMTP. |
 | **Configuración** | `dotenv`, `compression` | `^16.4.5`, `^1.7.4` | Variables de entorno y compresión HTTP Gzip. |
 | **Calidad** | `eslint`, `prettier`, `nodemon` | `^8.57`, `^3.3.3`, `^3.1.4` | Linting, formato automático y recarga en desarrollo. |
+
+---
+
+## 2. Runtime Node.js 20 y capa HTTP (Express)
+
+- **Node.js `>=20.0.0` (CommonJS):** Elegido por su estabilidad LTS, soporte nativo de `node:test` para pruebas unitarias sin frameworks externos y mejoras en manejo de timeouts HTTP (`server.requestTimeout` y `server.headersTimeout`).
+- **Express `^4.19.2`:** Provee enrutamiento modular por dominio en `src/routes/` y middleware de errores centralizado.
+- **`compression` (`^1.7.4`):** Comprime respuestas JSON en tránsito reduciendo ancho de banda hacia el frontend.
+- **`dotenv` (`^16.4.5`):** Carga `.env` en `src/config/env.js`, donde además se valida estrictamente cada variable crítica antes de levantar el servidor.
