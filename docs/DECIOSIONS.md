@@ -111,3 +111,23 @@ Implementar autenticación stateless con **JWT** (`jsonwebtoken`), contraseñas 
 ### Consecuencias
 - Escalabilidad sencilla y compatibilidad directa con el frontend SPA en GitHub Pages.
 - Requiere proteger `JWT_SECRET` (mínimo 32 caracteres en producción, verificado por `src/config/env.js`).
+
+---
+
+## ADR-005: Centralización documental en la carpeta `docs/`
+
+### Estado
+Aceptado
+
+### Fecha
+2026-11-30
+
+### Contexto
+El repositorio ya contaba con la carpeta `docs/` (`api-endpoints.md`, `database-architecture.md`, `security-and-anti-block-checklist.md`) y necesitaba integrar la estructura documental estándar sin saturar el directorio raíz.
+
+### Decisión
+Mantener `README.md` en la raíz como portada e índice del repositorio en GitHub y centralizar toda la documentación técnica (`AGENTS.md`, `ARCHITECTURE.md`, `DECIOSIONS.md`, `IA_CONTENT.md`, `SECURITY.md`, `SKILLS.md`, `STACH_TECH.md`, `TASK.md` y los contratos existentes) dentro de la carpeta única `docs/`.
+
+### Consecuencias
+- Raíz del repositorio limpia y ordenada.
+- Punto único (`docs/`) para consultar y mantener sincronizada toda la documentación del proyecto.
