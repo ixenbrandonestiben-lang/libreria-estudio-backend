@@ -45,3 +45,17 @@ Este documento establece las políticas, controles implementados y lineamientos 
 - **Usuario no-root:** `Dockerfile` utiliza `node:20-alpine`, instala solo dependencias de producción (`npm ci --omit=dev`) y ejecuta Node.js bajo el usuario sin privilegios `appuser`.
 - **Aislamiento de red (`docker-compose.yml`):** `mysql-db` vive exclusivamente en la red `backend-internal-net` (`internal: true`) sin exponer el puerto `3306` al exterior.
 - **Resiliencia y anti-bloqueo:** Timeouts HTTP (`30 s` / `35 s`), pool MySQL acotado (`DB_POOL_LIMIT=10`), `HEALTHCHECK` en `/health` y cierre elegante ante `SIGTERM`/`SIGINT`.
+
+---
+
+## 5. Redacción de logs, auditoría y reporte de vulnerabilidades
+
+- **Logs seguros (`src/utils/logger.js`):** Redacta recursivamente campos sensibles (`password`, `token`, `authorization`) antes de emitir salidas estructuradas.
+- **Errores en producción (`src/middlewares/errorMiddleware.js`):** Oculta stack traces y mensajes internos de MySQL ante errores `500`.
+- **Auditoría continua:** Ejecutar `npm audit` y `npm run verificar` antes de cada release.
+
+### Reporte de vulnerabilidades
+Si identificas una vulnerabilidad o exposición de secretos:
+1. No publiques detalles ni credenciales en issues abiertos ni commits.
+2. Reporta el hallazgo directamente al mantenedor del repositorio.
+3. Si involucra `JWT_SECRET`, `DB_PASSWORD` o credenciales SMTP, rota las claves antes de divulgar el incidente.
