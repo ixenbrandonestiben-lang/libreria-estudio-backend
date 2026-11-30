@@ -40,3 +40,27 @@ Adoptar una arquitectura estricta de **5 capas**: `routes` → `middlewares/vali
 ### Consecuencias
 - Facilita probar la lógica de negocio en `tests/unit.test.js` de forma aislada.
 - Todo nuevo endpoint debe respetar las 5 capas y su validador correspondiente.
+
+---
+
+## ADR-002: MySQL 8 con `mysql2` y SQL parametrizado sin ORM
+
+### Estado
+Aceptado
+
+### Fecha
+2026-11-25
+
+### Contexto
+El sistema requiere transacciones ACID estrictas, bloqueos pesimistas (`SELECT ... FOR UPDATE`), `CHECK` constraints de MySQL 8.0.16+ y consultas de analítica ejecutiva con agregaciones precisas.
+
+### Decisión
+Usar **MySQL 8.0 (InnoDB)** con el driver `mysql2/promise`, migraciones SQL incrementales (`001`–`006`) y consultas preparadas parametrizadas (`?`) en `src/models/`, sin incorporar un ORM.
+
+### Alternativas consideradas
+- **Sequelize / Prisma:** Aceleran CRUD simples, pero añaden abstracciones sobre bloqueos `FOR UPDATE`, generación de migraciones y consumo de memoria en contenedores pequeños. Descartado.
+- **Base de datos NoSQL (MongoDB):** Poco adecuada para inventario concurrente, integridad referencial y checkout ACID multi-tabla. Descartado.
+
+### Consecuencias
+- Control absoluto sobre rendimiento, índices y transacciones.
+- Exige disciplina estricta para usar únicamente placeholders `?` y escapar comodines `LIKE` vía `src/utils/sanitizer.js`.
