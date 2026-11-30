@@ -70,6 +70,14 @@ libreria-estudio-backend/
 │       ├── 002_seed_study_products.sql
 │       └── 003_seed_faq_items.sql
 ├── docs/
+│   ├── AGENTS.md                  # Guía operativa y límites para agentes de IA
+│   ├── ARCHITECTURE.md            # Arquitectura de 5 capas, flujos ACID y topología
+│   ├── DECIOSIONS.md              # Registro de Decisiones de Arquitectura (ADRs)
+│   ├── IA_CONTENT.md              # Motor del cotizador escolar y lineamientos de IA
+│   ├── SECURITY.md                # Política de seguridad, hardening y secretos
+│   ├── SKILLS.md                  # Competencias técnicas y skills recomendadas
+│   ├── STACH_TECH.md              # Stack tecnológico detallado y dependencias
+│   ├── TASK.md                    # Backlog técnico y hoja de ruta del proyecto
 │   ├── api-endpoints.md           # Contrato REST /api/v1 con ejemplos reales de JSON
 │   ├── database-architecture.md   # Diagrama ER en Mermaid, transacciones ACID e índices
 │   └── security-and-anti-block-checklist.md # Checklist de seguridad y operación
