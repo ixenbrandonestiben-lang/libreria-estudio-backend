@@ -10,3 +10,33 @@
 - Cotizador inteligente de listas escolares (`POST /api/v1/school-lists/quote`).
 - Carrito híbrido (usuario autenticado o invitado mediante `X-Cart-Token`), reservas temporales atómicas de inventario y checkout ACID.
 - Gestión de direcciones, rastreo de órdenes, soporte (FAQ y tickets), cumplimiento legal (consentimiento de cookies/términos) y panel administrativo con analítica ejecutiva.
+
+---
+
+## 2. Arquitectura modular en 5 capas
+
+Cada petición HTTP atraviesa cinco capas con fronteras estrictas. Las rutas y controladores nunca ejecutan SQL directamente; toda regla de negocio reside en `src/services/` y todo acceso a datos en `src/models/`.
+
+```mermaid
+flowchart LR
+    Client["Cliente / Frontend"] --> R["1. Routes
+src/routes/"]
+    R --> MW["2. Middlewares
+src/middlewares/ + src/validators/"]
+    MW --> C["3. Controllers
+src/controllers/"]
+    C --> S["4. Services
+src/services/"]
+    S --> M["5. Models
+src/models/"]
+    M --> DB[("MySQL 8.0
+InnoDB utf8mb4")]
+```
+
+| Capa | Directorio | Módulos actuales | Responsabilidad |
+| :--- | :--- | :--- | :--- |
+| **1. Routes** | `src/routes/` | `index`, `auth`, `product`, `schoolList`, `cart`, `order`, `user`, `support`, `legal`, `admin`, `health` | Definir endpoints `/api/v1`, aplicar rate limiters, autenticación, RBAC y validadores. |
+| **2. Middlewares** | `src/middlewares/` y `src/validators/` | `authMiddleware`, `roleMiddleware`, `rateLimitMiddleware`, `termsAcceptanceMiddleware`, `validateMiddleware`, `errorMiddleware` | Proteger rutas, validar payloads con `express-validator` y normalizar errores. |
+| **3. Controllers** | `src/controllers/` | 10 controladores de dominio | Leer parámetros/headers (`X-Cart-Token`), invocar servicios y responder vía `responseHelper`. |
+| **4. Services** | `src/services/` | 12 servicios (incl. `inventoryService`, `paymentService`, `mailService`, `schoolListService`) | Reglas de negocio, transacciones ACID, cálculo de totales en servidor y cotización. |
+| **5. Models** | `src/models/` | `user`, `address`, `product`, `cart`, `reservation`, `order`, `support`, `consent` | Consultas SQL preparadas (`?`), bloqueos `FOR UPDATE` y mapeo relacional. |
