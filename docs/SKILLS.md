@@ -14,3 +14,17 @@ Este documento resume las competencias técnicas necesarias para desarrollar, op
 | **DevOps / Infra** | Docker, Docker Compose, redes internas, Railway | `Dockerfile`, `docker-compose.yml`, `database/docker-init.sh` | Alto |
 | **Calidad y Testing** | `node:test`, ESLint, Prettier, validación declarativa | `tests/unit.test.js`, `src/validators/`, `npm run verificar` | Alto |
 | **Documentación** | ADRs, contratos REST y diagramas Mermaid | Carpeta centralizada `docs/` + `README.md` | Alto |
+
+---
+
+## 2. Catálogo de skills recomendadas para agentes de IA
+
+| Escenario de trabajo | Skill sugerida | Propósito |
+| :--- | :--- | :--- |
+| Nuevos endpoints o middlewares | `nodejs-express-server` / `nodejs-backend-patterns` | Mantener consistencia en rutas, errores y middlewares. |
+| Diseño de contratos REST | `api-and-interface-design` | Preservar compatibilidad de `/api/v1` y formato de respuestas. |
+| Auditoría de auth, SQL o rate limit | `security-and-hardening` | Verificar prevención de SQLi, IDOR, HPP y fuga de secretos. |
+| Pruebas y TDD | `test-driven-development` / `verification-before-completion` | Garantizar evidencia real con `npm test` y `npm run verificar`. |
+| Depuración de errores o concurrencia | `debugging-and-error-recovery` | Diagnóstico sistemático de causa raíz en transacciones y jobs. |
+| Actualización de docs y ADRs | `documentation-and-adrs` | Evitar deriva entre código y documentación. |
+| Commits y publicación | `commit-push-convention` | Aplicar estrictamente `feat(<pantalla>): ...` y `fix(<pantalla>): ...`. |
