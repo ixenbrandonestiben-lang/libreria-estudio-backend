@@ -282,3 +282,16 @@ Toda la documentación técnica y operativa del repositorio está centralizada e
 2. Ejecutar `npm run verificar` y `npm test` antes de abrir un pull request o publicar cambios.
 3. Mantener sincronizados los documentos afectados dentro de `docs/` (`ARCHITECTURE.md`, `DECIOSIONS.md`, `SECURITY.md`, `TASK.md` y `api-endpoints.md`).
 4. Seguir la convención de commits `feat(<pantalla>): <explicacion>` y `fix(<pantalla>): <explicacion>`.
+
+### Referencia rápida de scripts npm
+
+| Script | Comando | Uso |
+| :--- | :--- | :--- |
+| `start` | `npm start` | Inicia `src/server.js` en modo producción. |
+| `dev` | `npm run dev` | Inicia el servidor con recarga automática (`nodemon`). |
+| `migrate` | `npm run migrate` | Aplica migraciones SQL `001`–`006` de forma idempotente. |
+| `seed` | `npm run seed` | Carga datos iniciales y opcionalmente promueve `BOOTSTRAP_ADMIN_EMAIL`. |
+| `test` | `npm test` | Ejecuta las 31 pruebas unitarias en `tests/unit.test.js` (`node:test`). |
+| `lint` | `npm run lint` | Ejecuta ESLint sobre `src/`. |
+| `format` | `npm run format` | Formatea `src/**/*.js` con Prettier. |
+| `verificar` | `npm run verificar` | Valida sintaxis Node de todo `src/` y ejecuta ESLint. |
