@@ -64,3 +64,27 @@ Usar **MySQL 8.0 (InnoDB)** con el driver `mysql2/promise`, migraciones SQL incr
 ### Consecuencias
 - Control absoluto sobre rendimiento, índices y transacciones.
 - Exige disciplina estricta para usar únicamente placeholders `?` y escapar comodines `LIKE` vía `src/utils/sanitizer.js`.
+
+---
+
+## ADR-003: Reservas atómicas de inventario y job periódico de liberación
+
+### Estado
+Aceptado
+
+### Fecha
+2026-11-25
+
+### Contexto
+En temporada escolar varios compradores pueden intentar reservar simultáneamente las últimas unidades de un mismo producto. Un flujo de lectura-luego-escritura sin atomicidad provoca condiciones de carrera y sobreventa.
+
+### Decisión
+Separar el stock en `stock_available` y `stock_reserved`, actualizar mediante `UPDATE` condicional atómico (`AND stock_available >= ?`) dentro de transacciones ACID y ejecutar un job periódico (`src/jobs/releaseExpiredReservationsJob.js`) que libera reservas vencidas cada `60 s` usando `SELECT ... FOR UPDATE` en lotes de 100.
+
+### Alternativas consideradas
+- **Descontar stock únicamente al confirmar pago:** Riesgo de que el usuario complete el checkout y luego no exista stock disponible. Descartado.
+- **Cola externa con Redis/BullMQ:** Introduce otro servicio de infraestructura innecesario en la fase actual. Pospuesto para escalamiento horizontal multi-instancia.
+
+### Consecuencias
+- Cero sobreventa bajo concurrencia en instancia única o pool compartido.
+- Si se despliegan múltiples réplicas del backend, el uso de `FOR UPDATE` protege consistencia, aunque convendrá evaluar `SKIP LOCKED` o un scheduler dedicado.
