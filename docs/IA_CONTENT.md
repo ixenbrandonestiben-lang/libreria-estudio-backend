@@ -7,3 +7,25 @@ Este documento describe los componentes de procesamiento inteligente ya implemen
 ## 1. Estado actual de capacidades inteligentes
 
 Actualmente, el backend **no depende de APIs externas de LLM en tiempo de ejecución** (garantizando latencia determinista, cero costos por token y disponibilidad offline con MySQL 8). La inteligencia de dominio reside en el motor de emparejamiento de listas escolares (`src/services/schoolListService.js`).
+
+---
+
+## 2. Motor del cotizador de listas escolares (`POST /api/v1/school-lists/quote`)
+
+Implementado en `src/services/schoolListService.js` y validado en `src/validators/schoolListValidator.js`:
+
+### Pipeline de procesamiento
+1. **Ingesta flexible:** Acepta texto libre multilínea (`rawText`) o arreglos estructurados (`items`), con opción `allowSubstitutes`.
+2. **Extracción de cantidades:** Reconoce prefijos y sufijos naturales (ej. `2 cuadernos`, `Cuaderno A4 x2`).
+3. **Normalización lingüística:** Elimina tildes, limpia ruido léxico y detecta atributos técnicos escolares:
+   - `ruling_type` (cuadriculado, rayado, liso)
+   - `sheet_count` (cantidad de hojas)
+   - `paper_weight_gsm` (gramaje)
+   - `format_size` (A4, oficio, carta, etc.)
+   - `lead_grade`, `color_count`, `ink_color`, `tip_size_mm`, `education_level`
+4. **Clasificación determinista de resultados:**
+   - `exact_match`: Coincidencia directa con stock disponible.
+   - `alternative`: Sustituto compatible sugerido cuando `allowSubstitutes` está activo.
+   - `out_of_stock`: Producto identificado sin inventario disponible.
+   - `not_found`: Ítem sin correspondencia en el catálogo.
+5. **Cálculo de subtotal estimado:** Calculado siempre con precios reales vigentes en MySQL.
