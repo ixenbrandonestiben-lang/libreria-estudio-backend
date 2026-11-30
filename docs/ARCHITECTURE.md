@@ -40,3 +40,18 @@ InnoDB utf8mb4")]
 | **3. Controllers** | `src/controllers/` | 10 controladores de dominio | Leer parámetros/headers (`X-Cart-Token`), invocar servicios y responder vía `responseHelper`. |
 | **4. Services** | `src/services/` | 12 servicios (incl. `inventoryService`, `paymentService`, `mailService`, `schoolListService`) | Reglas de negocio, transacciones ACID, cálculo de totales en servidor y cotización. |
 | **5. Models** | `src/models/` | `user`, `address`, `product`, `cart`, `reservation`, `order`, `support`, `consent` | Consultas SQL preparadas (`?`), bloqueos `FOR UPDATE` y mapeo relacional. |
+
+---
+
+## 3. Ciclo de vida HTTP, middlewares y manejo de errores
+
+El punto de entrada de Express (`src/app.js`) aplica una cadena determinista de hardening y control:
+
+1. `app.set('trust proxy', 1)` y `app.disable('x-powered-by')` para operación detrás de Docker/Dokploy/Railway.
+2. `helmet(helmetOptions)`, `cors(corsOptions)` y `compression()`.
+3. `express.json({ limit: '100kb' })`, `express.urlencoded({ extended: true, limit: '100kb' })` y `hpp()`.
+4. Exposición de `GET /health` en raíz (compatible con Docker `HEALTHCHECK`) y `generalLimiter` sobre `API_PREFIX` (`/api/v1`).
+5. Montaje central de rutas en `src/routes/index.js`.
+6. Cierre de cadena con `notFoundHandler` (404) y `errorHandler` centralizado (`src/middlewares/errorMiddleware.js`), que utiliza `AppError` y oculta trazas internas en `NODE_ENV=production`.
+
+En `src/server.js` se configuran timeouts HTTP (`requestTimeout = 30000 ms`, `headersTimeout = 35000 ms`) y *graceful shutdown* ante `SIGTERM`, `SIGINT` y `uncaughtException` (detiene el job periódico, cierra conexiones HTTP inactivas y drena el pool MySQL con timeout forzado de 10 s).
