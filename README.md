@@ -70,6 +70,14 @@ libreria-estudio-backend/
 │       ├── 002_seed_study_products.sql
 │       └── 003_seed_faq_items.sql
 ├── docs/
+│   ├── AGENTS.md                  # Guía operativa y límites para agentes de IA
+│   ├── ARCHITECTURE.md            # Arquitectura de 5 capas, flujos ACID y topología
+│   ├── DECIOSIONS.md              # Registro de Decisiones de Arquitectura (ADRs)
+│   ├── IA_CONTENT.md              # Motor del cotizador escolar y lineamientos de IA
+│   ├── SECURITY.md                # Política de seguridad, hardening y secretos
+│   ├── SKILLS.md                  # Competencias técnicas y skills recomendadas
+│   ├── STACH_TECH.md              # Stack tecnológico detallado y dependencias
+│   ├── TASK.md                    # Backlog técnico y hoja de ruta del proyecto
 │   ├── api-endpoints.md           # Contrato REST /api/v1 con ejemplos reales de JSON
 │   ├── database-architecture.md   # Diagrama ER en Mermaid, transacciones ACID e índices
 │   └── security-and-anti-block-checklist.md # Checklist de seguridad y operación
@@ -244,3 +252,46 @@ npm run verificar
 - [`docs/api-endpoints.md`](docs/api-endpoints.md) — Referencia completa de endpoints `/api/v1` con ejemplos reales de petición y respuesta JSON.
 - [`docs/database-architecture.md`](docs/database-architecture.md) — Diagrama ER (`erDiagram`), transacciones ACID, reservas atómicas, snapshots inmutables e índices.
 - [`docs/security-and-anti-block-checklist.md`](docs/security-and-anti-block-checklist.md) — Checklist de seguridad, anti-IDOR, validación y operación.
+
+---
+
+## Mapa completo de documentación (`docs/`)
+
+Toda la documentación técnica y operativa del repositorio está centralizada en la carpeta [`docs/`](./docs/):
+
+| Documento | Propósito principal |
+| :--- | :--- |
+| [README.md](./README.md) | Portada del repositorio, instalación, despliegue y guía rápida. |
+| [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Arquitectura en 5 capas, ciclo HTTP, reservas atómicas, MySQL 8 e infraestructura. |
+| [docs/STACH_TECH.md](./docs/STACH_TECH.md) | Detalle técnico del stack, versiones, dependencias y herramientas de calidad. |
+| [docs/DECIOSIONS.md](./docs/DECIOSIONS.md) | Registro de Decisiones de Arquitectura (ADRs) con alternativas y consecuencias. |
+| [docs/SECURITY.md](./docs/SECURITY.md) | Política de seguridad, secretos, OWASP, contenedores y checklist operativo. |
+| [docs/IA_CONTENT.md](./docs/IA_CONTENT.md) | Motor del cotizador escolar, lineamientos de IA y hoja de ruta inteligente. |
+| [docs/AGENTS.md](./docs/AGENTS.md) | Reglas operativas, convenciones y verificación para agentes de IA. |
+| [docs/SKILLS.md](./docs/SKILLS.md) | Matriz de competencias técnicas, skills recomendadas y ruta de aprendizaje. |
+| [docs/TASK.md](./docs/TASK.md) | Hitos completados, backlog priorizado y hoja de ruta técnica. |
+| [docs/api-endpoints.md](./docs/api-endpoints.md) | Contrato REST `/api/v1` con ejemplos de petición y respuesta JSON. |
+| [docs/database-architecture.md](./docs/database-architecture.md) | Diagrama ER (`erDiagram`), transacciones ACID e índices MySQL 8. |
+| [docs/security-and-anti-block-checklist.md](./docs/security-and-anti-block-checklist.md) | Checklist detallado de seguridad y anti-bloqueo en producción. |
+
+---
+
+## Gobernanza técnica y contribución
+
+1. Respetar estrictamente la separación en **5 capas** (`routes` → `middlewares` → `controllers` → `services` → `models`).
+2. Ejecutar `npm run verificar` y `npm test` antes de abrir un pull request o publicar cambios.
+3. Mantener sincronizados los documentos afectados dentro de `docs/` (`ARCHITECTURE.md`, `DECIOSIONS.md`, `SECURITY.md`, `TASK.md` y `api-endpoints.md`).
+4. Seguir la convención de commits `feat(<pantalla>): <explicacion>` y `fix(<pantalla>): <explicacion>`.
+
+### Referencia rápida de scripts npm
+
+| Script | Comando | Uso |
+| :--- | :--- | :--- |
+| `start` | `npm start` | Inicia `src/server.js` en modo producción. |
+| `dev` | `npm run dev` | Inicia el servidor con recarga automática (`nodemon`). |
+| `migrate` | `npm run migrate` | Aplica migraciones SQL `001`–`006` de forma idempotente. |
+| `seed` | `npm run seed` | Carga datos iniciales y opcionalmente promueve `BOOTSTRAP_ADMIN_EMAIL`. |
+| `test` | `npm test` | Ejecuta las 31 pruebas unitarias en `tests/unit.test.js` (`node:test`). |
+| `lint` | `npm run lint` | Ejecuta ESLint sobre `src/`. |
+| `format` | `npm run format` | Formatea `src/**/*.js` con Prettier. |
+| `verificar` | `npm run verificar` | Valida sintaxis Node de todo `src/` y ejecuta ESLint. |
