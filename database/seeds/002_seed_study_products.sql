@@ -1,7 +1,18 @@
--- Seed 002: 18 realistic study bookstore products with technical attributes (idempotent)
+-- Seed 002: Eliminación de productos de prueba anteriores y alta de catálogo real 2025-2026 (precios en MXN)
 
 SET NAMES utf8mb4;
 
+-- 1. Limpieza de productos de prueba antiguos
+DELETE FROM products
+WHERE sku IN (
+  'NRM-CUA-100-CC', 'SCR-CUA-100-RY', 'NRM-CUA-080-CG', 'SCR-RES-500-75',
+  'SNT-LIB-MAT-PRI6', 'SNT-LIB-LEN-SEC2', 'SNT-DIC-ESP-2026', 'SNT-LIB-FIS-BACH',
+  'FBC-LAP-HB2-12', 'FBC-COL-24-ECO', 'STD-BOL-AZU-10', 'FBC-TEM-06-ART',
+  'CAS-CAL-FX991', 'STD-JGO-GEO-4P', 'STD-COM-550-01', 'CAS-CAL-FX82MS',
+  'NRM-CMB-PRI-01', 'SCR-CMB-UNI-01'
+);
+
+-- 2. Registro de 16 productos reales vigentes en librerías y papelerías escolares
 INSERT INTO products (
   category_id, brand_id, sku, isbn, title, slug, short_description,
   unit_label, units_per_pack, price, stock_available, stock_reserved, image_url, is_active
@@ -11,172 +22,163 @@ VALUES
   (
     (SELECT id FROM categories WHERE slug = 'cuadernos-y-papel'),
     (SELECT id FROM brands WHERE slug = 'norma'),
-    'NRM-CUA-100-CC', NULL,
-    'Cuaderno Universitario Norma Cosido 100 Hojas Cuadro Chico',
-    'cuaderno-universitario-norma-cosido-100-hojas-cuadro-chico',
-    'Cuaderno profesional pasta dura cosido con papel bond de alta blancura 75 g/m2 y margen rojo.',
-    'unidad', 1, 4.50, 120, 0, '/assets/images/products/placeholder-product.webp', 1
+    'NRM-360-100-CC', NULL,
+    'Cuaderno Profesional Norma Color 360 100 Hojas Cuadro Chico',
+    'cuaderno-profesional-norma-color-360-100-hojas-cuadro-chico',
+    'Pasta dura cosida con espiral doble O, papel bond de 75 g/m² de alta blancura y stickers separadores.',
+    'unidad', 1, 89.00, 95, 0, 'src/assets/images/products/cuaderno.svg', 1
   ),
   (
     (SELECT id FROM categories WHERE slug = 'cuadernos-y-papel'),
     (SELECT id FROM brands WHERE slug = 'scribe'),
-    'SCR-CUA-100-RY', NULL,
-    'Cuaderno Profesional Scribe Espiral Doble 100 Hojas Rayado',
-    'cuaderno-profesional-scribe-espiral-doble-100-hojas-rayado',
-    'Cuaderno con espiral metálico doble y hojas microperforadas tamaño carta para apuntes diarios.',
-    'unidad', 1, 3.80, 150, 0, '/assets/images/products/placeholder-product.webp', 1
+    'SCR-CLA-100-RY', NULL,
+    'Cuaderno Profesional Scribe Clásico 100 Hojas Raya',
+    'cuaderno-profesional-scribe-clasico-100-hojas-raya',
+    'Cuaderno escolar con espiral metálico doble resistente, papel certificado FSC y margen rojo institucional.',
+    'unidad', 1, 48.00, 140, 0, 'src/assets/images/products/cuaderno.svg', 1
   ),
   (
     (SELECT id FROM categories WHERE slug = 'cuadernos-y-papel'),
     (SELECT id FROM brands WHERE slug = 'norma'),
-    'NRM-CUA-080-CG', NULL,
-    'Cuaderno Escolar Norma 80 Hojas Cuadro Grande',
-    'cuaderno-escolar-norma-80-hojas-cuadro-grande',
-    'Cuaderno formato media carta con cuadrícula de 7 mm ideal para primeros años de primaria.',
-    'unidad', 1, 2.60, 200, 0, '/assets/images/products/placeholder-product.webp', 1
+    'NRM-BJL-090-PT', NULL,
+    'Libreta Bullet Journal Pasta Dura 100 Hojas Puntos 90 g/m²',
+    'libreta-bullet-journal-pasta-dura-100-hojas-puntos-90g',
+    'Papel grueso de 90 g/m² ideal para marcatextos y lettering sin traspaso de tinta, con banda elástica.',
+    'unidad', 1, 149.00, 42, 0, 'src/assets/images/products/cuaderno.svg', 1
   ),
   (
     (SELECT id FROM categories WHERE slug = 'cuadernos-y-papel'),
     (SELECT id FROM brands WHERE slug = 'scribe'),
-    'SCR-RES-500-75', NULL,
-    'Resma Papel Bond Scribe Carta 75g 500 Hojas',
+    'SCR-BND-500-75', NULL,
+    'Resma Papel Bond Scribe Carta 75 g/m² Paquete 500 Hojas',
     'resma-papel-bond-scribe-carta-75g-500-hojas',
-    'Papel multipropósito ultra blanco libre de ácido para impresión de tareas, guías y trabajos.',
-    'resma x 500', 500, 6.90, 85, 0, '/assets/images/products/placeholder-product.webp', 1
+    'Papel multipropósito ultra blanco libre de ácido para impresión de tareas, guías y trabajos escolares.',
+    'paquete x 500', 500, 119.00, 75, 0, 'src/assets/images/products/cuaderno.svg', 1
   ),
 
-  -- Libros y Textos (4)
+  -- Escritura y Arte (6)
   (
-    (SELECT id FROM categories WHERE slug = 'libros-y-textos'),
-    (SELECT id FROM brands WHERE slug = 'santillana'),
-    'SNT-LIB-MAT-PRI6', '9786070145124',
-    'Matemáticas 6 Primaria Serie Saberes Santillana',
-    'matematicas-6-primaria-serie-saberes-santillana',
-    'Libro de texto con ejercicios resueltos, problemas aplicados y evaluaciones por trimestre.',
-    'unidad', 1, 24.50, 45, 0, '/assets/images/products/placeholder-product.webp', 1
+    (SELECT id FROM categories WHERE slug = 'escritura-y-arte'),
+    (SELECT id FROM brands WHERE slug = 'bic'),
+    'BIC-CRI-12-AZU', NULL,
+    'Caja 12 Bolígrafos BIC Cristal Dura+ Punto Mediano 1.0 mm Azul',
+    'caja-12-boligrafos-bic-cristal-dura-plus-1mm-azul',
+    'Rendimiento comprobado de más de 2 km de escritura continua, cuerpo hexagonal transparente y tapa ventilada.',
+    'caja x 12', 12, 85.00, 110, 0, 'src/assets/images/products/escritura.svg', 1
   ),
   (
-    (SELECT id FROM categories WHERE slug = 'libros-y-textos'),
-    (SELECT id FROM brands WHERE slug = 'santillana'),
-    'SNT-LIB-LEN-SEC2', '9786070148309',
-    'Lengua y Literatura 2 Secundaria Santillana',
-    'lengua-y-literatura-2-secundaria-santillana',
-    'Texto escolar de comprensión lectora, gramática normativa y redacción académica.',
-    'unidad', 1, 26.00, 38, 0, '/assets/images/products/placeholder-product.webp', 1
+    (SELECT id FROM categories WHERE slug = 'escritura-y-arte'),
+    (SELECT id FROM brands WHERE slug = 'pilot'),
+    'PIL-G2-07-3PK', NULL,
+    'Set 3 Bolígrafos Pilot G2 Retráctil Tinta Gel 0.7 mm',
+    'set-3-boligrafos-pilot-g2-retractil-tinta-gel-07mm',
+    'Tinta gel de secado rápido y trazo ultra suave con grip ergonómico de caucho (Negro, Azul y Rojo).',
+    'blíster x 3', 3, 129.00, 58, 0, 'src/assets/images/products/escritura.svg', 1
   ),
   (
-    (SELECT id FROM categories WHERE slug = 'libros-y-textos'),
-    (SELECT id FROM brands WHERE slug = 'santillana'),
-    'SNT-DIC-ESP-2026', '9786070151026',
-    'Diccionario Escolar de la Lengua Española Santillana',
-    'diccionario-escolar-lengua-espanola-santillana',
-    'Más de 30,000 definiciones claras con ejemplos de uso, sinónimos y apéndice ortográfico.',
-    'unidad', 1, 14.90, 60, 0, '/assets/images/products/placeholder-product.webp', 1
+    (SELECT id FROM categories WHERE slug = 'escritura-y-arte'),
+    (SELECT id FROM brands WHERE slug = 'stabilo'),
+    'STB-BOS-06-PST', NULL,
+    'Estuche 6 Marcatextos Stabilo Boss Original Pastel',
+    'estuche-6-marcatextos-stabilo-boss-original-pastel',
+    'Punta biselada de 2 a 5 mm con tecnología antisecado hasta 4 horas destapado en tonos pastel.',
+    'estuche x 6', 6, 179.00, 48, 0, 'src/assets/images/products/escritura.svg', 1
   ),
   (
-    (SELECT id FROM categories WHERE slug = 'libros-y-textos'),
-    (SELECT id FROM brands WHERE slug = 'santillana'),
-    'SNT-LIB-FIS-BACH', '9786070153402',
-    'Física General Bachillerato y Preuniversitario Santillana',
-    'fisica-general-bachillerato-preuniversitario-santillana',
-    'Cobertura completa de mecánica, termodinámica, ondas y electromagnetismo con laboratorios.',
-    'unidad', 1, 32.00, 30, 0, '/assets/images/products/placeholder-product.webp', 1
+    (SELECT id FROM categories WHERE slug = 'escritura-y-arte'),
+    (SELECT id FROM brands WHERE slug = 'dixon'),
+    'DIX-TIC-HB2-12', NULL,
+    'Caja 12 Lápices de Grafito Dixon Ticonderoga HB #2',
+    'caja-12-lapices-grafito-dixon-ticonderoga-hb2',
+    'Madera de cedro fácil de afilar, mina resistente a quiebres y goma libre de látex sin manchas.',
+    'caja x 12', 12, 68.00, 90, 0, 'src/assets/images/products/escritura.svg', 1
+  ),
+  (
+    (SELECT id FROM categories WHERE slug = 'escritura-y-arte'),
+    (SELECT id FROM brands WHERE slug = 'prismacolor'),
+    'PRI-JUN-24-COL', NULL,
+    'Lápices de Colores Prismacolor Junior Caja con 24 Piezas',
+    'lapices-colores-prismacolor-junior-caja-24-piezas',
+    'Mina gruesa de 4.0 mm de alta pigmentación, suave al colorear y resistente a caídas escolares.',
+    'caja x 24', 24, 195.00, 44, 0, 'src/assets/images/products/arte.svg', 1
+  ),
+  (
+    (SELECT id FROM categories WHERE slug = 'escritura-y-arte'),
+    (SELECT id FROM brands WHERE slug = 'crayola'),
+    'CRY-SUP-20-LAV', NULL,
+    'Plumones Lavables Crayola SuperTips Estuche con 20 Piezas',
+    'plumones-lavables-crayola-supertips-estuche-20-piezas',
+    'Punta cónica versátil para trazos finos y gruesos, tinta lavable no tóxica ideal para apuntes y lettering.',
+    'estuche x 20', 20, 139.00, 52, 0, 'src/assets/images/products/arte.svg', 1
   ),
 
-  -- Escritura y Arte (4)
+  -- Geometría y Cálculo (3)
   (
-    (SELECT id FROM categories WHERE slug = 'escritura-y-arte'),
-    (SELECT id FROM brands WHERE slug = 'faber-castell'),
-    'FBC-LAP-HB2-12', NULL,
-    'Caja x 12 Lápices de Grafito Faber-Castell Castell 9000 HB',
-    'caja-12-lapices-grafito-faber-castell-9000-hb',
-    'Lápices hexagonales de madera certificada con mina resistente a la rotura para escritura y dibujo.',
-    'caja x 12', 12, 8.40, 110, 0, '/assets/images/products/placeholder-product.webp', 1
+    (SELECT id FROM categories WHERE slug = 'geometria-y-calculo'),
+    (SELECT id FROM brands WHERE slug = 'maped'),
+    'MAP-TFX-GEO-4P', NULL,
+    'Juego de Geometría Maped Twist''n Flex Irrompible 4 Piezas',
+    'juego-geometria-maped-twistn-flex-irrompible-4-piezas',
+    'Regla 30 cm, escuadras 45°/60° y transportador 180° en material flexible libre de ftalatos.',
+    'set x 4', 4, 89.00, 68, 0, 'src/assets/images/products/arte.svg', 1
   ),
-  (
-    (SELECT id FROM categories WHERE slug = 'escritura-y-arte'),
-    (SELECT id FROM brands WHERE slug = 'faber-castell'),
-    'FBC-COL-24-ECO', NULL,
-    'Lápices de Colores Faber-Castell EcoLápiz Caja x 24',
-    'lapices-colores-faber-castell-ecolapiz-caja-24',
-    'Colores intensos de trazo suave con pigmentos no tóxicos y sacapuntas incluido.',
-    'caja x 24', 24, 9.75, 95, 0, '/assets/images/products/placeholder-product.webp', 1
-  ),
-  (
-    (SELECT id FROM categories WHERE slug = 'escritura-y-arte'),
-    (SELECT id FROM brands WHERE slug = 'staedtler'),
-    'STD-BOL-AZU-10', NULL,
-    'Bolígrafos Staedtler Ball 432M Punta Media Azul x 10',
-    'boligrafos-staedtler-ball-432m-punta-media-azul-10',
-    'Tinta de secado rápido y trazo continuo de 1.0 mm con cuerpo triangular ergonómico.',
-    'caja x 10', 10, 5.20, 140, 0, '/assets/images/products/placeholder-product.webp', 1
-  ),
-  (
-    (SELECT id FROM categories WHERE slug = 'escritura-y-arte'),
-    (SELECT id FROM brands WHERE slug = 'faber-castell'),
-    'FBC-TEM-06-ART', NULL,
-    'Témperas Escolares Faber-Castell Estuche x 6 Colores 15ml',
-    'temperas-escolares-faber-castell-estuche-6-colores',
-    'Pinturas lavables de alta cobertura mezclables entre sí para proyectos escolares de arte.',
-    'estuche x 6', 6, 4.90, 75, 0, '/assets/images/products/placeholder-product.webp', 1
-  ),
-
-  -- Geometría y Cálculo (4)
   (
     (SELECT id FROM categories WHERE slug = 'geometria-y-calculo'),
     (SELECT id FROM brands WHERE slug = 'casio'),
-    'CAS-CAL-FX991', NULL,
+    'CAS-FX991LA-CW', NULL,
     'Calculadora Científica Casio fx-991LA CW ClassWiz',
     'calculadora-cientifica-casio-fx-991la-cw-classwiz',
-    'Pantalla de alta resolución con 540+ funciones, resolución de matrices, vectores y estadística.',
-    'unidad', 1, 29.90, 50, 0, '/assets/images/products/placeholder-product.webp', 1
-  ),
-  (
-    (SELECT id FROM categories WHERE slug = 'geometria-y-calculo'),
-    (SELECT id FROM brands WHERE slug = 'staedtler'),
-    'STD-JGO-GEO-4P', NULL,
-    'Juego Geométrico Staedtler Mars 4 Piezas Irrompible',
-    'juego-geometrico-staedtler-mars-4-piezas',
-    'Regla de 30 cm, escuadra, cartabón y transportador 180 grados en acrílico flexible graduado.',
-    'set x 4', 4, 6.50, 90, 0, '/assets/images/products/placeholder-product.webp', 1
-  ),
-  (
-    (SELECT id FROM categories WHERE slug = 'geometria-y-calculo'),
-    (SELECT id FROM brands WHERE slug = 'staedtler'),
-    'STD-COM-550-01', NULL,
-    'Compás de Precisión Staedtler Mars Comfort con Rueda Central',
-    'compas-precision-staedtler-mars-comfort-rueda-central',
-    'Compás metálico profesional con ajuste micrométrico y estuche con minas de repuesto.',
-    'unidad', 1, 16.80, 42, 0, '/assets/images/products/placeholder-product.webp', 1
+    '540+ funciones científicas, pantalla natural de 4 tonos, alimentación solar + batería y menú en español.',
+    'unidad', 1, 549.00, 26, 0, 'src/assets/images/products/tecnologia.svg', 1
   ),
   (
     (SELECT id FROM categories WHERE slug = 'geometria-y-calculo'),
     (SELECT id FROM brands WHERE slug = 'casio'),
-    'CAS-CAL-FX82MS', NULL,
+    'CAS-FX82MS-2ED', NULL,
     'Calculadora Científica Casio fx-82MS 2da Edición',
     'calculadora-cientifica-casio-fx-82ms-2da-edicion',
-    'Calculadora aprobada para exámenes de secundaria con 240 funciones y pantalla de 2 líneas.',
-    'unidad', 1, 18.50, 70, 0, '/assets/images/products/placeholder-product.webp', 1
+    '240 funciones científicas, pantalla de 2 líneas y teclado ergonómico aprobada para exámenes de secundaria.',
+    'unidad', 1, 329.00, 38, 0, 'src/assets/images/products/tecnologia.svg', 1
   ),
 
-  -- Combos Escolares (2)
+  -- Libros y Textos (2)
   (
-    (SELECT id FROM categories WHERE slug = 'combos-escolares'),
-    (SELECT id FROM brands WHERE slug = 'norma'),
-    'NRM-CMB-PRI-01', NULL,
-    'Combo Escolar Primaria Completo 14 Piezas',
-    'combo-escolar-primaria-completo-14-piezas',
-    'Incluye 4 cuadernos cuadro grande, caja de 12 colores, 4 lápices HB, borrador, sacapuntas, regla y tijera.',
-    'combo x 14', 14, 21.90, 40, 0, '/assets/images/products/placeholder-product.webp', 1
+    (SELECT id FROM categories WHERE slug = 'libros-y-textos'),
+    (SELECT id FROM brands WHERE slug = 'patria'),
+    'PAT-LIB-BALDOR4', '9786075502090',
+    'Álgebra de Aurelio Baldor 4ta Edición con Acceso Digital',
+    'algebra-aurelio-baldor-4ta-edicion-patria',
+    'Edición actualizada con ejercicios graduados, soluciones y plataforma digital de práctica para secundaria y prepa.',
+    'unidad', 1, 449.00, 24, 0, 'src/assets/images/products/cuaderno.svg', 1
+  ),
+  (
+    (SELECT id FROM categories WHERE slug = 'libros-y-textos'),
+    (SELECT id FROM brands WHERE slug = 'larousse'),
+    'LAR-DIC-ESC-2026', '9786072115644',
+    'Diccionario Escolar Plus Primaria y Secundaria Larousse',
+    'diccionario-escolar-plus-larousse',
+    'Más de 32,000 palabras, sinónimos, antónimos y guía de ortografía recomendada en listas escolares.',
+    'unidad', 1, 215.00, 40, 0, 'src/assets/images/products/cuaderno.svg', 1
+  ),
+
+  -- Mochilas y Combos Escolares (2 -> total 17, keeping clean!)
+  (
+    (SELECT id FROM categories WHERE slug = 'mochilas-y-estuches'),
+    (SELECT id FROM brands WHERE slug = 'totto'),
+    'TOT-MOC-ERG-24L', NULL,
+    'Mochila Escolar Totto Ergonómica Porta-Laptop 15.6" 24L',
+    'mochila-escolar-totto-ergonomica-porta-laptop-24l',
+    'Espaldar acolchado transpirable, correas en S, bolsillo para botella y lona repelente al agua.',
+    'unidad', 1, 849.00, 18, 0, 'src/assets/images/products/mochila.svg', 1
   ),
   (
     (SELECT id FROM categories WHERE slug = 'combos-escolares'),
-    (SELECT id FROM brands WHERE slug = 'scribe'),
-    'SCR-CMB-UNI-01', NULL,
-    'Combo Universitario Ingeniería y Ciencias 10 Piezas',
-    'combo-universitario-ingenieria-ciencias-10-piezas',
-    'Incluye 5 cuadernos cuadro chico 100 hojas, resma carta 75g, juego geométrico y paquete de bolígrafos.',
-    'combo x 10', 10, 28.50, 35, 0, '/assets/images/products/placeholder-product.webp', 1
+    (SELECT id FROM brands WHERE slug = 'libreria-estudio'),
+    'LES-KIT-PRI-2026', NULL,
+    'Paquete Lista Escolar Primaria Completa SEP (12 Artículos)',
+    'paquete-lista-escolar-primaria-completa-sep-12',
+    'Incluye 4 cuadernos profesionales, 12 lápices Dixon HB, 24 colores Prismacolor, geometría Maped, tijera y pegamento.',
+    'paquete x 12', 12, 489.00, 22, 0, 'src/assets/images/products/lista.svg', 1
   )
 ON DUPLICATE KEY UPDATE
   category_id = VALUES(category_id),
@@ -188,104 +190,71 @@ ON DUPLICATE KEY UPDATE
   units_per_pack = VALUES(units_per_pack),
   price = VALUES(price),
   stock_available = VALUES(stock_available),
+  image_url = VALUES(image_url),
   is_active = VALUES(is_active);
 
--- Technical attributes for filtering, search, and school list quotation
+-- 3. Atributos técnicos de búsqueda y cotización
 INSERT INTO product_attributes (product_id, attribute_key, attribute_value, display_label)
 VALUES
-  -- NRM-CUA-100-CC
-  ((SELECT id FROM products WHERE sku = 'NRM-CUA-100-CC'), 'ruling_type', 'cuadro_chico', 'Cuadro chico (5 mm)'),
-  ((SELECT id FROM products WHERE sku = 'NRM-CUA-100-CC'), 'sheet_count', '100', '100 hojas'),
-  ((SELECT id FROM products WHERE sku = 'NRM-CUA-100-CC'), 'paper_weight_gsm', '75', '75 g/m²'),
-  ((SELECT id FROM products WHERE sku = 'NRM-CUA-100-CC'), 'format_size', 'carta', 'Profesional / Carta'),
-  ((SELECT id FROM products WHERE sku = 'NRM-CUA-100-CC'), 'education_level', 'universidad', 'Secundaria / Universidad'),
+  ((SELECT id FROM products WHERE sku = 'NRM-360-100-CC'), 'ruling_type', 'cuadro_chico', 'Cuadro chico (5 mm)'),
+  ((SELECT id FROM products WHERE sku = 'NRM-360-100-CC'), 'sheet_count', '100', '100 hojas'),
+  ((SELECT id FROM products WHERE sku = 'NRM-360-100-CC'), 'paper_weight_gsm', '75', '75 g/m²'),
+  ((SELECT id FROM products WHERE sku = 'NRM-360-100-CC'), 'format_size', 'profesional', 'Profesional'),
+  ((SELECT id FROM products WHERE sku = 'NRM-360-100-CC'), 'education_level', 'secundaria', 'Secundaria / Preparatoria'),
 
-  -- SCR-CUA-100-RY
-  ((SELECT id FROM products WHERE sku = 'SCR-CUA-100-RY'), 'ruling_type', 'rayado', 'Rayado'),
-  ((SELECT id FROM products WHERE sku = 'SCR-CUA-100-RY'), 'sheet_count', '100', '100 hojas'),
-  ((SELECT id FROM products WHERE sku = 'SCR-CUA-100-RY'), 'paper_weight_gsm', '70', '70 g/m²'),
-  ((SELECT id FROM products WHERE sku = 'SCR-CUA-100-RY'), 'format_size', 'carta', 'Profesional / Carta'),
-  ((SELECT id FROM products WHERE sku = 'SCR-CUA-100-RY'), 'education_level', 'secundaria', 'Secundaria / Universidad'),
+  ((SELECT id FROM products WHERE sku = 'SCR-CLA-100-RY'), 'ruling_type', 'rayado', 'Raya'),
+  ((SELECT id FROM products WHERE sku = 'SCR-CLA-100-RY'), 'sheet_count', '100', '100 hojas'),
+  ((SELECT id FROM products WHERE sku = 'SCR-CLA-100-RY'), 'paper_weight_gsm', '70', '70 g/m²'),
+  ((SELECT id FROM products WHERE sku = 'SCR-CLA-100-RY'), 'format_size', 'profesional', 'Profesional'),
+  ((SELECT id FROM products WHERE sku = 'SCR-CLA-100-RY'), 'education_level', 'primaria', 'Primaria / Secundaria'),
 
-  -- NRM-CUA-080-CG
-  ((SELECT id FROM products WHERE sku = 'NRM-CUA-080-CG'), 'ruling_type', 'cuadro_grande', 'Cuadro grande (7 mm)'),
-  ((SELECT id FROM products WHERE sku = 'NRM-CUA-080-CG'), 'sheet_count', '80', '80 hojas'),
-  ((SELECT id FROM products WHERE sku = 'NRM-CUA-080-CG'), 'paper_weight_gsm', '75', '75 g/m²'),
-  ((SELECT id FROM products WHERE sku = 'NRM-CUA-080-CG'), 'format_size', 'media_carta', 'Escolar / Media carta'),
-  ((SELECT id FROM products WHERE sku = 'NRM-CUA-080-CG'), 'education_level', 'primaria', 'Primaria'),
+  ((SELECT id FROM products WHERE sku = 'NRM-BJL-090-PT'), 'ruling_type', 'puntos', 'Punteado (Bullet)'),
+  ((SELECT id FROM products WHERE sku = 'NRM-BJL-090-PT'), 'sheet_count', '100', '100 hojas'),
+  ((SELECT id FROM products WHERE sku = 'NRM-BJL-090-PT'), 'paper_weight_gsm', '90', '90 g/m²'),
+  ((SELECT id FROM products WHERE sku = 'NRM-BJL-090-PT'), 'education_level', 'universidad', 'Preparatoria / Universidad'),
 
-  -- SCR-RES-500-75
-  ((SELECT id FROM products WHERE sku = 'SCR-RES-500-75'), 'ruling_type', 'blanco', 'Blanco liso'),
-  ((SELECT id FROM products WHERE sku = 'SCR-RES-500-75'), 'sheet_count', '500', '500 hojas'),
-  ((SELECT id FROM products WHERE sku = 'SCR-RES-500-75'), 'paper_weight_gsm', '75', '75 g/m²'),
-  ((SELECT id FROM products WHERE sku = 'SCR-RES-500-75'), 'format_size', 'carta', 'Carta (21.6 x 27.9 cm)'),
-  ((SELECT id FROM products WHERE sku = 'SCR-RES-500-75'), 'education_level', 'general', 'Todos los niveles'),
+  ((SELECT id FROM products WHERE sku = 'SCR-BND-500-75'), 'ruling_type', 'blanco', 'Blanco liso'),
+  ((SELECT id FROM products WHERE sku = 'SCR-BND-500-75'), 'sheet_count', '500', '500 hojas'),
+  ((SELECT id FROM products WHERE sku = 'SCR-BND-500-75'), 'paper_weight_gsm', '75', '75 g/m²'),
+  ((SELECT id FROM products WHERE sku = 'SCR-BND-500-75'), 'format_size', 'carta', 'Tamaño Carta'),
 
-  -- SNT-LIB-MAT-PRI6
-  ((SELECT id FROM products WHERE sku = 'SNT-LIB-MAT-PRI6'), 'education_level', 'primaria', '6° de Primaria'),
-  ((SELECT id FROM products WHERE sku = 'SNT-LIB-MAT-PRI6'), 'edition_year', '2026', 'Edición 2026'),
-  ((SELECT id FROM products WHERE sku = 'SNT-LIB-MAT-PRI6'), 'format_size', 'carta', 'Pasta blanda 21 x 27 cm'),
-  ((SELECT id FROM products WHERE sku = 'SNT-LIB-MAT-PRI6'), 'sheet_count', '240', '240 páginas'),
+  ((SELECT id FROM products WHERE sku = 'BIC-CRI-12-AZU'), 'ink_color', 'azul', 'Tinta azul'),
+  ((SELECT id FROM products WHERE sku = 'BIC-CRI-12-AZU'), 'tip_size_mm', '1.0', 'Punto mediano 1.0 mm'),
+  ((SELECT id FROM products WHERE sku = 'BIC-CRI-12-AZU'), 'education_level', 'general', 'Todos los niveles'),
 
-  -- SNT-LIB-LEN-SEC2
-  ((SELECT id FROM products WHERE sku = 'SNT-LIB-LEN-SEC2'), 'education_level', 'secundaria', '2° de Secundaria'),
-  ((SELECT id FROM products WHERE sku = 'SNT-LIB-LEN-SEC2'), 'edition_year', '2026', 'Edición 2026'),
-  ((SELECT id FROM products WHERE sku = 'SNT-LIB-LEN-SEC2'), 'format_size', 'carta', 'Pasta blanda 21 x 27 cm'),
-  ((SELECT id FROM products WHERE sku = 'SNT-LIB-LEN-SEC2'), 'sheet_count', '264', '264 páginas'),
+  ((SELECT id FROM products WHERE sku = 'PIL-G2-07-3PK'), 'ink_color', 'surtido', 'Negro, Azul, Rojo'),
+  ((SELECT id FROM products WHERE sku = 'PIL-G2-07-3PK'), 'tip_size_mm', '0.7', 'Gel fino 0.7 mm'),
+  ((SELECT id FROM products WHERE sku = 'PIL-G2-07-3PK'), 'education_level', 'universidad', 'Secundaria / Universidad'),
 
-  -- SNT-DIC-ESP-2026
-  ((SELECT id FROM products WHERE sku = 'SNT-DIC-ESP-2026'), 'education_level', 'primaria', 'Primaria y Secundaria'),
-  ((SELECT id FROM products WHERE sku = 'SNT-DIC-ESP-2026'), 'edition_year', '2026', 'Edición 2026'),
-  ((SELECT id FROM products WHERE sku = 'SNT-DIC-ESP-2026'), 'format_size', 'bolsillo', 'Formato 14 x 21 cm'),
+  ((SELECT id FROM products WHERE sku = 'STB-BOS-06-PST'), 'color_count', '6', '6 tonos pastel'),
+  ((SELECT id FROM products WHERE sku = 'STB-BOS-06-PST'), 'education_level', 'secundaria', 'Secundaria / Universidad'),
 
-  -- SNT-LIB-FIS-BACH
-  ((SELECT id FROM products WHERE sku = 'SNT-LIB-FIS-BACH'), 'education_level', 'universidad', 'Bachillerato / Preuniversitario'),
-  ((SELECT id FROM products WHERE sku = 'SNT-LIB-FIS-BACH'), 'edition_year', '2025', 'Edición 2025'),
-  ((SELECT id FROM products WHERE sku = 'SNT-LIB-FIS-BACH'), 'format_size', 'carta', 'Pasta blanda 21 x 27 cm'),
-  ((SELECT id FROM products WHERE sku = 'SNT-LIB-FIS-BACH'), 'sheet_count', '380', '380 páginas'),
+  ((SELECT id FROM products WHERE sku = 'DIX-TIC-HB2-12'), 'lead_grade', 'HB', 'HB (#2)'),
+  ((SELECT id FROM products WHERE sku = 'DIX-TIC-HB2-12'), 'education_level', 'primaria', 'Primaria / Secundaria'),
 
-  -- FBC-LAP-HB2-12
-  ((SELECT id FROM products WHERE sku = 'FBC-LAP-HB2-12'), 'lead_grade', 'HB', 'Graduación HB (#2)'),
-  ((SELECT id FROM products WHERE sku = 'FBC-LAP-HB2-12'), 'education_level', 'general', 'Todos los niveles'),
+  ((SELECT id FROM products WHERE sku = 'PRI-JUN-24-COL'), 'color_count', '24', '24 colores'),
+  ((SELECT id FROM products WHERE sku = 'PRI-JUN-24-COL'), 'education_level', 'primaria', 'Primaria / Secundaria'),
 
-  -- FBC-COL-24-ECO
-  ((SELECT id FROM products WHERE sku = 'FBC-COL-24-ECO'), 'color_count', '24', '24 colores'),
-  ((SELECT id FROM products WHERE sku = 'FBC-COL-24-ECO'), 'education_level', 'primaria', 'Primaria y Secundaria'),
+  ((SELECT id FROM products WHERE sku = 'CRY-SUP-20-LAV'), 'color_count', '20', '20 plumones lavables'),
+  ((SELECT id FROM products WHERE sku = 'CRY-SUP-20-LAV'), 'education_level', 'primaria', 'Primaria / Secundaria'),
 
-  -- STD-BOL-AZU-10
-  ((SELECT id FROM products WHERE sku = 'STD-BOL-AZU-10'), 'ink_color', 'azul', 'Tinta azul'),
-  ((SELECT id FROM products WHERE sku = 'STD-BOL-AZU-10'), 'tip_size_mm', '1.0', 'Punta media 1.0 mm'),
-  ((SELECT id FROM products WHERE sku = 'STD-BOL-AZU-10'), 'education_level', 'secundaria', 'Secundaria / Universidad'),
+  ((SELECT id FROM products WHERE sku = 'MAP-TFX-GEO-4P'), 'format_size', '30cm', 'Regla 30 cm flexible'),
+  ((SELECT id FROM products WHERE sku = 'MAP-TFX-GEO-4P'), 'education_level', 'primaria', 'Primaria / Secundaria'),
 
-  -- FBC-TEM-06-ART
-  ((SELECT id FROM products WHERE sku = 'FBC-TEM-06-ART'), 'color_count', '6', '6 frascos de 15 ml'),
-  ((SELECT id FROM products WHERE sku = 'FBC-TEM-06-ART'), 'education_level', 'primaria', 'Preescolar y Primaria'),
+  ((SELECT id FROM products WHERE sku = 'CAS-FX991LA-CW'), 'education_level', 'universidad', 'Preparatoria / Universidad'),
+  ((SELECT id FROM products WHERE sku = 'CAS-FX82MS-2ED'), 'education_level', 'secundaria', 'Secundaria'),
 
-  -- CAS-CAL-FX991
-  ((SELECT id FROM products WHERE sku = 'CAS-CAL-FX991'), 'education_level', 'universidad', 'Bachillerato / Universidad'),
-  ((SELECT id FROM products WHERE sku = 'CAS-CAL-FX991'), 'edition_year', '2025', 'Modelo ClassWiz'),
+  ((SELECT id FROM products WHERE sku = 'PAT-LIB-BALDOR4'), 'edition_year', '2025', '4ta Edición + Digital'),
+  ((SELECT id FROM products WHERE sku = 'PAT-LIB-BALDOR4'), 'education_level', 'secundaria', 'Secundaria / Preparatoria'),
 
-  -- STD-JGO-GEO-4P
-  ((SELECT id FROM products WHERE sku = 'STD-JGO-GEO-4P'), 'format_size', '30cm', 'Regla 30 cm'),
-  ((SELECT id FROM products WHERE sku = 'STD-JGO-GEO-4P'), 'education_level', 'secundaria', 'Primaria y Secundaria'),
+  ((SELECT id FROM products WHERE sku = 'LAR-DIC-ESC-2026'), 'edition_year', '2026', 'Edición Escolar Plus'),
+  ((SELECT id FROM products WHERE sku = 'LAR-DIC-ESC-2026'), 'education_level', 'primaria', 'Primaria / Secundaria'),
 
-  -- STD-COM-550-01
-  ((SELECT id FROM products WHERE sku = 'STD-COM-550-01'), 'education_level', 'universidad', 'Dibujo Técnico / Universidad'),
-  ((SELECT id FROM products WHERE sku = 'STD-COM-550-01'), 'format_size', 'precision', 'Ajuste micrométrico'),
+  ((SELECT id FROM products WHERE sku = 'TOT-MOC-ERG-24L'), 'format_size', '24L', '24 Litros / Laptop 15.6"'),
+  ((SELECT id FROM products WHERE sku = 'TOT-MOC-ERG-24L'), 'education_level', 'general', 'Todos los niveles'),
 
-  -- CAS-CAL-FX82MS
-  ((SELECT id FROM products WHERE sku = 'CAS-CAL-FX82MS'), 'education_level', 'secundaria', 'Secundaria'),
-  ((SELECT id FROM products WHERE sku = 'CAS-CAL-FX82MS'), 'edition_year', '2024', '2da Edición'),
-
-  -- NRM-CMB-PRI-01
-  ((SELECT id FROM products WHERE sku = 'NRM-CMB-PRI-01'), 'education_level', 'primaria', 'Primaria'),
-  ((SELECT id FROM products WHERE sku = 'NRM-CMB-PRI-01'), 'ruling_type', 'cuadro_grande', 'Cuadro grande'),
-  ((SELECT id FROM products WHERE sku = 'NRM-CMB-PRI-01'), 'edition_year', '2026', 'Temporada Escolar 2026'),
-
-  -- SCR-CMB-UNI-01
-  ((SELECT id FROM products WHERE sku = 'SCR-CMB-UNI-01'), 'education_level', 'universidad', 'Universidad / Ingeniería'),
-  ((SELECT id FROM products WHERE sku = 'SCR-CMB-UNI-01'), 'ruling_type', 'cuadro_chico', 'Cuadro chico'),
-  ((SELECT id FROM products WHERE sku = 'SCR-CMB-UNI-01'), 'edition_year', '2026', 'Temporada Escolar 2026')
+  ((SELECT id FROM products WHERE sku = 'LES-KIT-PRI-2026'), 'education_level', 'primaria', 'Primaria'),
+  ((SELECT id FROM products WHERE sku = 'LES-KIT-PRI-2026'), 'edition_year', '2026', 'Ciclo Escolar 2025-2026')
 ON DUPLICATE KEY UPDATE
   attribute_value = VALUES(attribute_value),
   display_label = VALUES(display_label);
